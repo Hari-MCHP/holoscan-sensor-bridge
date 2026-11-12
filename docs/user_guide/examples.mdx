@@ -676,6 +676,29 @@ and allows time between different settings of the pins to measure or readback pi
 values. Please refer to the application structure section to read more about the
 [GPIO example application](applications.mdx#gpio-example-application).
 
+## Receiving video from a PIC32CZ microcontroller
+
+`examples/linux_pic32cz_player.py` receives camera video from a PIC32CZ microcontroller
+that implements the Holoscan Sensor Bridge "Linux UDP" protocol in firmware, with no
+FPGA. The board broadcasts its presence on UDP 12267, answers register access on UDP
+8192, and sends frames as RoCE-formatted UDP datagrams, so `LinuxReceiverOp` receives it
+unmodified. See the
+[emulation](emulation.mdx) page for the same wire format implemented by the repository's
+own emulator, which is the reference the firmware follows.
+
+The board streams raw 320x240 RGB565 from a UVC camera, so the pipeline has no CSI or
+Bayer stage: `LinuxReceiverOp` feeds a small operator that unpacks RGB565 to RGB8, and
+`HolovizOp` displays it.
+
+Raise the socket receive buffer, then run the example with the board's IP address:
+
+```sh
+$ sudo sysctl -w net.core.rmem_max=33554432
+$ python3 examples/linux_pic32cz_player.py --hololink 192.168.100.11
+```
+
+If the colors look wrong, add `--big-endian` to swap the byte order of each pixel.
+
 ## Using the Jetson Hardware ISP example
 
 `examples/linux_hwisp_player.py` shows an example of the Jetson hardware ISP unit

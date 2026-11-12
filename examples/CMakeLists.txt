@@ -911,6 +911,7 @@ list(APPEND EXAMPLE_INSTALL_FILES
     linux_imx274_player.py
     linux_imx477_player.py
     linux_imx715_player.py
+    linux_pic32cz_player.py
     linux_single_network_stereo_imx274_player.py
     linux_single_network_stereo_imx477_player.py
     linux_single_network_stereo_vb1940_player.py
